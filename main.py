@@ -194,10 +194,14 @@ def draw():
     ring(CX, CY, 476, 434, CREAM)
     circle(CX, CY, 452, ORANGE) if False else None
     ring(CX, CY, 452, 434, ORANGE)
-    # moon craters on the exposed disc
-    for (mx, my, mr) in [(292,368,27),(748,348,20),(262,520,17),(762,560,24)]:
-        circle(mx, my, mr, (238,168,44), CLIP)
-        circle(mx-6, my-6, mr*0.55, MUST, CLIP)
+    # moon craters on the exposed disc: shadowed rim, recessed floor,
+    # and a top-left rim highlight so they read as dents, not flat discs
+    for (mx, my, mr) in [(292,368,27),(748,348,20),(262,520,17),(762,560,24),
+                         (338,452,11),(706,446,9)]:
+        circle(mx+3, my+4, mr, (206,130,28), CLIP)          # cast shadow, lower-right
+        circle(mx, my, mr, (238,168,44), CLIP)              # crater wall
+        circle(mx+2, my+3, mr*0.72, (224,150,36), CLIP)     # recessed floor
+        circle(mx-mr*0.38, my-mr*0.42, mr*0.30, (255,216,110), CLIP)  # rim highlight
     # control-room skyline silhouettes, lit windows
     for (bx, bw, bh) in [(104,54,120),(162,44,176),(210,58,96),(756,58,96),(818,44,176),(866,54,120)]:
         rect(bx, 800-bh, bw, bh, (7,20,48))
@@ -274,8 +278,13 @@ def draw():
     # chest console badge on belly
     rrect(432, 688, 160, 76, 16, NAVY, CLIP)
     wave = [(448,726),(472,726),(486,706),(502,742),(516,714),(530,726),(576,726)]
+    # lit-display glow: wide dark-teal halo under a bright core trace
+    for i in range(len(wave)-1):
+        line(wave[i][0], wave[i][1], wave[i+1][0], wave[i+1][1], 15, (10,84,88), CLIP)
     for i in range(len(wave)-1):
         line(wave[i][0], wave[i][1], wave[i+1][0], wave[i+1][1], 7, TEAL, CLIP)
+    for i in range(len(wave)-1):
+        line(wave[i][0], wave[i][1], wave[i+1][0], wave[i+1][1], 2.6, (170,246,238), CLIP)
     for bx, bc in [(456,ORANGE),(486,MUST),(516,CREAM)]:
         circle(bx, 750, 7, bc, CLIP)
 
