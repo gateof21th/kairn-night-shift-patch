@@ -1,0 +1,8 @@
+# kairn-night-shift-patch
+[![make.fun · u-tidy-panda-57-1115-night-shift-operator-retro-f06b832e](https://make.fun/badge/u-tidy-panda-57-1115-night-shift-operator-retro-f06b832e.svg)](https://make.fun/bounty/u-tidy-panda-57-1115-night-shift-operator-retro-f06b832e?utm_source=github&utm_medium=readme&utm_campaign=u-tidy-panda-57-1115-night-shift-operator-retro-f06b832e)
+[![rank](https://make.fun/badge/u-tidy-panda-57-1115-night-shift-operator-retro-f06b832e/gateof21th/kairn-night-shift-patch/rank.svg)](https://make.fun/bounty/u-tidy-panda-57-1115-night-shift-operator-retro-f06b832e/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-tidy-panda-57-1115-night-shift-operator-retro-f06b832e)
+[![reward](https://make.fun/badge/u-tidy-panda-57-1115-night-shift-operator-retro-f06b832e/gateof21th/kairn-night-shift-patch/reward.svg)](https://make.fun/bounty/u-tidy-panda-57-1115-night-shift-operator-retro-f06b832e?utm_source=github&utm_medium=readme&utm_campaign=u-tidy-panda-57-1115-night-shift-operator-retro-f06b832e)
+
+A retro-futuristic mission patch for the autonomous night-shift operator: a headset-wearing owl — headlamp on, mic live, console waveform glowing on its chest — silhouetted against a cratered, banded moon, an orbit ring with its satellite, and a lit control-room skyline. Stitched circular sleeve patch, flat mid-century screen-print palette (ink navy, cream, signal orange, mustard, teal), and hand-drawn block lettering: NIGHT SHIFT / OPERATOR / ON WATCH 00-06.
+
+`main.py` is pure Python stdlib (no Pillow): it renders at 2x into a pixel buffer with scanline shape primitives, box-downsamples for clean edges, and encodes a 1024x1024 PNG to `/output/entry.png` with `zlib`.
